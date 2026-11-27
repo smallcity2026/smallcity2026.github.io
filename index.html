@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<title>每日启蒙课堂 · 4岁宝贝</title>
+<style>
+  :root{
+    --red:#ff6b6b; --orange:#ffa94d; --yellow:#ffd43b;
+    --green:#51cf66; --blue:#4dabf7; --purple:#9775fa;
+    --ink:#343a40; --muted:#868e96;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#fff9e6 0%,#e6f7ff 50%,#f3e6ff 100%);
+    min-height:100vh; padding:18px 14px 46px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:680px;margin:0 auto;}
+
+  header{
+    text-align:center; color:#fff;
+    background:linear-gradient(120deg,var(--orange),var(--red));
+    border-radius:26px; padding:26px 18px;
+    box-shadow:0 10px 26px rgba(255,107,107,.32);
+    margin-bottom:18px;
+  }
+  header h1{font-size:1.75rem; letter-spacing:1px; margin-bottom:8px;}
+  header .date{font-size:.95rem; opacity:.96;}
+  header .theme{
+    display:inline-block;margin-top:12px;padding:7px 16px;
+    background:rgba(255,255,255,.25);border-radius:999px;font-size:1rem;
+  }
+
+  .hint{
+    text-align:center;font-size:.82rem;color:#e03131;background:#fff5f5;
+    border:1px dashed #ffc9c9;border-radius:14px;padding:9px 12px;margin-bottom:18px;
+  }
+
+  section{
+    background:#fff;border-radius:22px;padding:20px 20px;margin-bottom:18px;
+    box-shadow:0 6px 18px rgba(0,0,0,.06);border-left:8px solid var(--blue);
+  }
+  section h2{font-size:1.28rem;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+  section .sub{color:var(--muted);font-size:.9rem;margin-bottom:15px;}
+
+  .grid{display:grid;gap:14px;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:640px){.g3{grid-template-columns:1fr;}}
+
+  .card{
+    border-radius:18px;padding:16px 12px;text-align:center;
+    transition:transform .2s ease,box-shadow .2s ease;
+    cursor:pointer;position:relative;
+  }
+  .card:active{transform:scale(.96);}
+  .card .sound{
+    position:absolute;top:8px;right:10px;font-size:1rem;opacity:.65;
+  }
+
+  /* 汉字 */
+  .han{background:#fff4f4;border:2px solid #ffd6d6;}
+  .han .py{color:var(--red);font-size:1.05rem;font-weight:bold;}
+  .han .zi{font-size:4.4rem;line-height:1.2;color:#c92a2a;margin:6px 0;}
+  .han .tip{font-size:.85rem;color:#495057;background:#fff;border-radius:12px;padding:8px;margin-top:8px;}
+  .han .ci{font-size:.9rem;margin-top:10px;color:#e03131;font-weight:bold;}
+
+  /* 单词 */
+  .en{background:#f1f8ff;border:2px solid #d0ebff;}
+  .en .emoji{font-size:3rem;line-height:1.2;}
+  .en .word{font-size:1.7rem;color:#1864ab;font-weight:bold;margin:4px 0;}
+  .en .ipa{color:var(--muted);font-size:.9rem;}
+  .en .cn{font-size:1rem;margin-top:8px;color:#364fc7;}
+
+  /* 短句 */
+  .phrase{
+    text-align:center;border-radius:18px;padding:22px 16px;color:#fff;
+    background:linear-gradient(120deg,var(--green),#66d9e8);
+    cursor:pointer;position:relative;
+  }
+  .phrase:active{transform:scale(.98);}
+  .phrase .big{font-size:1.7rem;font-weight:bold;}
+  .phrase .cn{font-size:1.1rem;margin-top:8px;}
+  .phrase .scene{font-size:.92rem;margin-top:13px;background:rgba(255,255,255,.2);display:inline-block;padding:7px 14px;border-radius:999px;}
+  .phrase .sound{position:absolute;top:10px;right:12px;font-size:1.1rem;}
+  .dialog{margin-top:15px;text-align:left;font-size:.95rem;color:#495057;background:#f8f9fa;border-radius:14px;padding:14px 16px;}
+  .dialog b{color:#2b8a3e;}
+
+  /* 古诗 */
+  .poem{
+    background:linear-gradient(135deg,#fffdf5,#fff4e0);
+    border:2px solid #ffe0a3;text-align:center;border-radius:18px;padding:20px 12px;
+  }
+  .poem .title{font-size:1.3rem;font-weight:bold;color:#e67700;}
+  .poem .author{color:var(--muted);font-size:.9rem;margin-bottom:12px;}
+  .poem .line{
+    font-size:1.45rem;margin:9px 0;color:#5f3dc4;letter-spacing:2px;
+    cursor:pointer;border-radius:10px;padding:4px 0;
+  }
+  .poem .line:active{background:#fff0d0;}
+  ruby rt{font-size:.62rem;color:#e67700;letter-spacing:0;}
+  .poem .meaning{font-size:.92rem;color:#495057;background:#fff;border-radius:14px;padding:12px;margin-top:14px;text-align:left;}
+
+  /* 家长贴士 */
+  .tips{background:#fffbe6;border-left-color:var(--yellow);}
+  .tips ul{list-style:none;display:grid;gap:10px;}
+  .tips li{background:#fff;padding:11px 14px;border-radius:14px;font-size:.93rem;display:flex;gap:10px;align-items:flex-start;}
+  .tips li .ic{font-size:1.2rem;}
+
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px;line-height:1.8;}
+
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);
+    background:rgba(52,58,64,.92);color:#fff;padding:10px 18px;border-radius:999px;
+    font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:86%;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media print{
+    body{background:#fff;padding:0;}
+    section,header{box-shadow:none;break-inside:avoid;}
+    .hint,.toast{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>🌈 每日启蒙课堂 · 4岁宝贝</h1>
+    <div class="date" id="today">2026年11月27日 · 星期五</div>
+    <div class="theme">☀️ 今日主题：奇妙的大自然 · 日 / 月 / 水</div>
+  </header>
+
+  <div class="hint">👆 点击卡片上的小喇叭，可以听读音哦（部分浏览器支持）</div>
+
+  <!-- 汉字 -->
+  <section style="border-left-color:var(--red)">
+    <h2>🈶 一、认识三个汉字</h2>
+    <div class="sub">先看形状、读拼音，再组词，最后玩一玩记忆小游戏。</div>
+    <div class="grid g3">
+      <div class="card han speakable" data-speak="日，rì。日出、生日、日子。" data-lang="zh-CN">
+        <span class="sound">🔊</span>
+        <div class="py">rì</div>
+        <div class="zi">日</div>
+        <div class="tip">像圆圆的太阳，中间一点是光芒 ☀️</div>
+        <div class="ci">日出 · 生日 · 日子</div>
+      </div>
+      <div class="card han speakable" data-speak="月，yuè。月亮、月饼、十月。" data-lang="zh-CN">
+        <span class="sound">🔊</span>
+        <div class="py">yuè</div>
+        <div class="zi">月</div>
+        <div class="tip">像弯弯的月牙，挂在夜空里 🌙</div>
+        <div class="ci">月亮 · 月饼 · 十月</div>
+      </div>
+      <div class="card han speakable" data-speak="水，shuǐ。喝水、水果、河水。" data-lang="zh-CN">
+        <span class="sound">🔊</span>
+        <div class="py">shuǐ</div>
+        <div class="zi">水</div>
+        <div class="tip">像流动的小河，弯弯的水波纹 💧</div>
+        <div class="ci">喝水 · 水果 · 河水</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 英文单词 -->
+  <section style="border-left-color:var(--blue)">
+    <h2>🔤 二、认识三个英文单词</h2>
+    <div class="sub">看图、听音、跟读，每天重复三次就记住啦。</div>
+    <div class="grid g3">
+      <div class="card en speakable" data-speak="Sun" data-lang="en-US">
+        <span class="sound">🔊</span>
+        <div class="emoji">☀️</div>
+        <div class="word">Sun</div>
+        <div class="ipa">/sʌn/</div>
+        <div class="cn">太阳</div>
+      </div>
+      <div class="card en speakable" data-speak="Moon" data-lang="en-US">
+        <span class="sound">🔊</span>
+        <div class="emoji">🌙</div>
+        <div class="word">Moon</div>
+        <div class="ipa">/muːn/</div>
+        <div class="cn">月亮</div>
+      </div>
+      <div class="card en speakable" data-speak="Water" data-lang="en-US">
+        <span class="sound">🔊</span>
+        <div class="emoji">💧</div>
+        <div class="word">Water</div>
+        <div class="ipa">/ˈwɔːtər/</div>
+        <div class="cn">水</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 英文短句 -->
+  <section style="border-left-color:var(--green)">
+    <h2>💬 三、一句英文日常短句</h2>
+    <div class="sub">在真实生活场景里说出来，孩子记得最牢。</div>
+    <div class="phrase speakable" data-speak="Drink some water, please." data-lang="en-US">
+      <span class="sound">🔊</span>
+      <div class="big">Drink some water, please.</div>
+      <div class="cn">请喝点水。</div>
+      <div class="scene">🍽️ 场景：吃饭时、口渴时、运动后</div>
+    </div>
+    <div class="dialog">
+      <b>亲子对话示范：</b><br>
+      家长：<i>Drink some water, please.</i>（递一杯水）<br>
+      宝贝：<i>Thank you!</i>（说谢谢）／或点头、微笑表示回应即可。
+    </div>
+  </section>
+
+  <!-- 古诗 -->
+  <section style="border-left-color:var(--purple)">
+    <h2>📜 四、一首古诗词</h2>
+    <div class="sub">先听、再跟读，配上动作一起念更有趣。（点诗句可朗读）</div>
+    <div class="poem">
+      <div class="title">《咏鹅》</div>
+      <div class="author">唐 · 骆宾王</div>
+      <div class="line speakable" data-speak="鹅，鹅，鹅。" data-lang="zh-CN"><ruby>鹅<rt>é</rt></ruby>，<ruby>鹅<rt>é</rt></ruby>，<ruby>鹅<rt>é</rt></ruby>，</div>
+      <div class="line speakable" data-speak="曲项向天歌。" data-lang="zh-CN"><ruby>曲<rt>qū</rt></ruby><ruby>项<rt>xiàng</rt></ruby><ruby>向<rt>xiàng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>歌<rt>gē</rt></ruby>。</div>
+      <div class="line speakable" data-speak="白毛浮绿水。" data-lang="zh-CN"><ruby>白<rt>bái</rt></ruby><ruby>毛<rt>máo</rt></ruby><ruby>浮<rt>fú</rt></ruby><ruby>绿<rt>lǜ</rt></ruby><ruby>水<rt>shuǐ</rt></ruby>，</div>
+      <div class="line speakable" data-speak="红掌拨清波。" data-lang="zh-CN"><ruby>红<rt>hóng</rt></ruby><ruby>掌<rt>zhǎng</rt></ruby><ruby>拨<rt>bō</rt></ruby><ruby>清<rt>qīng</rt></ruby><ruby>波<rt>bō</rt></ruby>。</div>
+      <div class="meaning">
+        <b>大白话意思：</b>大白鹅弯着脖子朝天唱歌，白色的羽毛浮在绿绿的水面上，红红的脚掌轻轻划动着清清的水波。<br>
+        <b>陪玩建议：</b>一边念一边学鹅"嘎嘎"叫、弯脖子、拍小手当"红掌拨水"，孩子会更爱念。
+      </div>
+    </div>
+  </section>
+
+  <!-- 家长贴士 -->
+  <section class="tips">
+    <h2>👨‍👩‍👧 五、家长小贴士</h2>
+    <div class="sub">4岁宝贝注意力约10—15分钟，轻松玩、多鼓励。</div>
+    <ul>
+      <li><span class="ic">⏰</span><span><b>时长：</b>全部内容分两次完成，每次10—15分钟，孩子走神就暂停。</span></li>
+      <li><span class="ic">🔁</span><span><b>重复：</b>汉字和单词每天见3次（早、中、晚各读一遍），一周循环巩固。</span></li>
+      <li><span class="ic">🎮</span><span><b>游戏：</b>找一找家里的"日、月、水"（日历、月亮图片、水杯），边找边说。</span></li>
+      <li><span class="ic">👏</span><span><b>鼓励：</b>只要开口跟读就表扬，不纠错、不逼背，保护兴趣最重要。</span></li>
+    </ul>
+  </section>
+
+  <footer>🌱 每天一点点，成长看得见 · 每日启蒙课堂<br>点右上角「···」可分享给家人朋友</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // 动态填充当天日期
+  try{
+    var d = new Date();
+    var week = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+    document.getElementById('today').textContent =
+      d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · '+week[d.getDay()];
+  }catch(e){}
+
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function speak(text, lang){
+    try{
+      if(!('speechSynthesis' in window)){
+        showToast('当前浏览器暂不支持朗读功能');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'zh-CN';
+      u.rate = (u.lang.indexOf('zh') === 0) ? 0.8 : 0.78;
+      u.pitch = 1.15;
+      u.volume = 1;
+      window.speechSynthesis.speak(u);
+    }catch(e){
+      showToast('朗读不可用，可请家长帮忙读');
+    }
+  }
+
+  var items = document.querySelectorAll('.speakable');
+  for(var i=0;i<items.length;i++){
+    (function(el){
+      el.addEventListener('click', function(){
+        speak(el.getAttribute('data-speak'), el.getAttribute('data-lang'));
+      });
+    })(items[i]);
+  }
+})();
+</script>
+</body>
+</html>
