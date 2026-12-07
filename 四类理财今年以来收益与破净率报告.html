@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国内四类理财产品今年以来收益率与破净率统计（2026 YTD）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{--ink:#1a2233;--sub:#5a6577;--line:#e3e8f0;--bg:#f5f7fb;--card:#ffffff;--red:#c0392b;--green:#16845a;--blue:#2b5fa8;--amber:#b8860b;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 60px;}
+  header{border-bottom:3px solid var(--blue);padding-bottom:18px;margin-bottom:24px;}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:.3px;}
+  .meta{color:var(--sub);font-size:13px;}
+  h2{font-size:20px;margin:34px 0 14px;padding-left:10px;border-left:4px solid var(--blue);}
+  h3{font-size:16px;margin:20px 0 10px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(20,30,50,.04);}
+  .tldr{background:linear-gradient(135deg,#eef3fb,#f8fafc);border-left:5px solid var(--blue);}
+  .tldr p{margin:8px 0;}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;}
+  .kpi .lab{font-size:12px;color:var(--sub);}
+  .kpi .val{font-size:24px;font-weight:700;margin:6px 0 2px;}
+  .kpi .sm{font-size:11px;color:var(--sub);}
+  .up{color:var(--red);} .down{color:var(--green);}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle;}
+  th{background:#eef2f8;font-weight:600;}
+  td.left,th.left{text-align:left;}
+  .note{font-size:12px;color:var(--sub);margin:8px 0 0;}
+  .warn{background:#fff8e6;border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;font-size:13px;margin:14px 0;}
+  .chart{width:100%;height:380px;}
+  ul{padding-left:20px;margin:8px 0;} li{margin:5px 0;font-size:14px;}
+  a{color:var(--blue);text-decoration:none;} a:hover{text-decoration:underline;}
+  .src{font-size:12px;color:var(--sub);word-break:break-all;}
+  .disc{background:#eef1f5;border-radius:8px;padding:14px 18px;font-size:12px;color:var(--sub);margin-top:30px;}
+  .tag{display:inline-block;background:#e8eef8;color:var(--blue);border-radius:4px;padding:1px 7px;font-size:11px;margin-right:5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>国内四类理财产品今年以来收益率与破净率统计</h1>
+  <div class="meta">统计区间：2026-01-01 至 2026-11 月末／12 月初（视口径而定） · 报告生成：2026-12-07 · 数据源：东方财富 Choice 产品级数据库、普益标准、南财理财通及多家券商理财周报</div>
+</header>
+
+<div class="card tldr">
+  <h3 style="margin-top:0">📌 核心结论（TL;DR）</h3>
+  <p><b>收益端</b>：按行业主流口径（普益标准，2026 年 11 月，<b>今年以来平均年化收益率</b>），现金管理类 <span class="up">+1.1971%</span>、固收类 <span class="up">+1.2241%</span>（纯固收 +1.4151%、固收+ 已跌破 1% 至 +0.9596%）、混合类 <span class="down">−0.8714%</span>、权益类 <span class="down">−17.4388%</span>。10—11 月股债双杀是全年收益的分水岭：上半年权益类曾录得 +10.69%，如今转为深度负值。</p>
+  <p><b>破净端</b>：破净率（单位净值 &lt; 1 元的产品占比）从 10 月末的约 1%—2% 快速升至 11 月末的 <b>10%—17%</b>（机构口径差异极大），为 2022 年底赎回潮以来最高；混合类与权益类破净压力长期高于固收类，现金管理类因摊余成本法估值基本不破净。</p>
+  <p><b>一句话</b>：今年以来"越稳健越正收益、越含权越深亏"，且 11 月的短期冲击让所有含权产品破净面急剧扩大；但 11 月 17 日后债市已修复，机构普遍判断本轮偏短期流动性冲击而非趋势反转。</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lab">现金管理类 · YTD 年化</div><div class="val up">+1.20%</div><div class="sm">普益标准 2026-11</div></div>
+  <div class="kpi"><div class="lab">固收类 · YTD 年化</div><div class="val up">+1.22%</div><div class="sm">普益标准 2026-11</div></div>
+  <div class="kpi"><div class="lab">混合类 · YTD 年化</div><div class="val down">−0.87%</div><div class="sm">普益标准 2026-11</div></div>
+  <div class="kpi"><div class="lab">权益类 · YTD 年化</div><div class="val down">−17.44%</div><div class="sm">普益标准 2026-11</div></div>
+</div>
+
+<h2>一、四类核心数据对照</h2>
+<div class="card">
+<table>
+<thead><tr><th class="left">产品类别</th><th>普益标准<br>YTD 平均年化收益率<br>（2026-11）</th><th>华宝证券<br>年内收益率<br>（2026Q3 口径）</th><th>Choice 样本<br>YTD 累计净值增长率<br>（非年化，2026-12-07 查询）</th><th>Choice 样本<br>破净率</th><th>行业破净率参考<br>（2026-11 末）</th></tr></thead>
+<tbody>
+<tr><td class="left"><b>固收类</b>（含纯固收／固收+）</td><td class="up">+1.2241%<br><span class="note">纯固收 +1.4151%<br>固收+ +0.9596%</span></td><td class="up">+1.3% / +0.9%</td><td class="up">+1.31%<br><span class="note">中位数 +1.22%；有效样本 174,096</span></td><td>8.56%<br><span class="note">14,900 / 174,096</span></td><td>纯固收 9.37%、固收+ 14.04%（开源 11/29）；固收类 14.16%（国联民生 11/27）</td></tr>
+<tr><td class="left"><b>现金管理类</b></td><td class="up">+1.1971%</td><td>—</td><td>不采用：<br>概念板块混入其他类别</td><td>不采用</td><td>≈0（摊余成本法估值，净值稳定在 1 附近）</td></tr>
+<tr><td class="left"><b>混合类</b></td><td class="down">−0.8714%</td><td class="down">偏股混合 −9.1%</td><td class="up">+1.93%<br><span class="note">中位数 +0.90%；有效样本 5,345</span></td><td>4.62%<br><span class="note">247 / 5,345</span></td><td>17.86%（国联民生 11/27）；2.94%（南财 8/31）</td></tr>
+<tr><td class="left"><b>权益类</b></td><td class="down">−17.4388%</td><td class="down">−13.9%<br><span class="note">最大回撤 21.7%</span></td><td class="up">+11.00%<br><span class="note">中位数 +3.36%；有效样本 1,224</span></td><td>6.45%<br><span class="note">79 / 1,224</span></td><td>6.49%（南财 8/31）；3 月峰值 43.90%；13.7%（华宝 11/22）</td></tr>
+</tbody>
+</table>
+<p class="note">数据来源与时点：普益标准经界面新闻 2026-12-05 转述（<a href="https://news.qq.com/rain/a/20261205A0732P00" target="_blank">原文</a>，非一手来源需核实）；华宝证券研报经同花顺 2026-12-04 转述；Choice 数据为 2026-12-07 通过东方财富数据库按"投资性质类"板块取最新披露净值截面计算，口径详见第三节。行业破净率各机构样本不同，不可直接比较。</p>
+</div>
+
+<div class="warn">⚠️ <b>口径冲突必须说明</b>：Choice 样本显示权益类、混合类今年以来的"累计单位净值增长率"为正，与普益标准的年化收益率为负方向相反。原因是 Choice 板块样本包含大量历史／非当前存续产品，且采用<b>非年化累计涨幅</b>并受少数极端值影响；普益口径针对当前存续产品、采用<b>年化收益率</b>。两者不可混用，<b>核心结论以行业存续产品口径（普益、华宝）为准</b>，Choice 数据仅作数据库样本核验与破净率交叉参考。</div>
+
+<h2>二、可视化对比</h2>
+<div class="card">
+  <h3>图 1 · 今年以来平均收益率对比（行业主流口径，%，红涨绿跌）</h3>
+  <div id="chart1" class="chart"></div>
+  <p class="note">来源：普益标准（经界面新闻 2026-12-05 转述）；华宝证券 2026Q3 口径。普益为"今年以来平均年化收益率"，华宝为"年内收益率"，口径不同仅作方向参照。</p>
+</div>
+<div class="card">
+  <h3>图 2 · 破净率多机构对照（%）</h3>
+  <div id="chart2" class="chart"></div>
+  <p class="note">来源：Choice 数据库 2026-12-07 查询；南财理财通 2026-08-31；国联民生 2026-11-27；开源证券 2026-11-29。同一类别不同机构样本差异可达 3—4 倍，空缺柱表示该口径未披露该类别。</p>
+</div>
+<div class="card">
+  <h3>图 3 · 全市场破净率的快速抬升（2026 年 10—11 月，%）</h3>
+  <div id="chart3" class="chart" style="height:330px;"></div>
+  <p class="note">来源：国联民生（10/27、11/27）与华宝证券周报（11/8—11/29，经同花顺 2026-12-04 转述）。不同机构口径不可直接拼接为连续序列，此处仅展示各自时间序列的上升斜率。</p>
+</div>
+
+<h2>三、口径说明（阅读前必看）</h2>
+<div class="card">
+  <ul>
+    <li><span class="tag">收益率口径</span>普益"今年以来平均年化收益率"＝将年初至统计日的区间回报折算为年化，<b>不是持有期实际到手收益</b>；短期年化会放大波动。Choice"今年以来累计单位净值增长率"＝（区间尾日累计单位净值−区间首日上一交易日累计单位净值）/区间首日上一交易日累计单位净值，<b>非年化</b>。</li>
+    <li><span class="tag">破净率口径</span>破净率＝单位净值跌破 1 元的产品占比。各机构样本是否合并份额、是否含私募、是否含现金管理类、统计公募还是全部产品，都会导致结果相差数倍；行业通常把 5% 视为警戒线。</li>
+    <li><span class="tag">现金管理类</span>采用摊余成本法估值，净值几乎恒定在 1 元附近，破净率可忽略；其收益以"近 7 日年化收益率"衡量更合适（11 月 23—29 日为 1.11%，环比 −0.5BP，逼近 1% 关口）。</li>
+    <li><span class="tag">样本差异</span>Choice 产品级统计按"投资性质类"板块取数，固收类有效样本 174,096、混合类 5,345、权益类 1,224，包含历史产品；行业统计（普益、南财）通常只统计当前存续产品。因此样本数量与破净率不可直接对标。</li>
+    <li><span class="tag">数据时点</span>银行理财净值披露通常滞后约一周；10 月末至 11 月末处于剧烈波动期，后续数据仍可能修正。</li>
+  </ul>
+</div>
+
+<h2>四、成因与结构解读</h2>
+<div class="card">
+  <ul>
+    <li><b>为什么 11 月全面转弱</b>：信用债区域风险事件、国债免税优惠预期变化、税期资金收敛与机构预防性赎回共振，叠加权益与黄金同步下跌，"股债跷跷板"对冲失效；多资产同向下跌使含权产品缺乏缓冲。</li>
+    <li><b>受冲击最重的是"固收+"</b>：配置权益／可转债的 R2/R3 产品票息被侵蚀，截至 11 月 22 日固收+ 近 7 日负收益产品占比 72%，破净率 14.04%；久期偏长的纯固收破净率也从 8.59% 升至 9.37%。</li>
+    <li><b>混合类与权益类的"高破净"是结构性的</b>：混合类 10 月末破净率已达 11% 以上，11 月末进一步升至 17.86%；权益类 3 月破净率峰值 43.90%，8 月末仍 6.49%。这类产品净值波动本就更大，破净不等于违约。</li>
+    <li><b>现金管理类成为资金避风港</b>：11 月全市场理财份额净减 1,957.73 亿份，其中现金管理型逆势净增 416.29 亿份，纯固收与固收+ 分别净减 1,059.49 亿份、948.42 亿份。</li>
+    <li><b>修复信号</b>：11 月 17 日后债市明显修复，12 月以来股市企稳；纯固收近 7 日回撤中位数仅 6BP、近 1 月 17BP，依靠票息可较快修复。机构普遍判断本轮影响约数周至 1—2 个月。</li>
+  </ul>
+</div>
+
+<h2>五、数据来源清单</h2>
+<div class="card">
+  <ol class="src">
+    <li>东方财富 Choice 金融数据库 — 银行理财"投资性质类"板块，今年以来累计单位净值增长率、单位净值、投资性质指标，2026-12-07 查询（一手数据库）。</li>
+    <li>界面新闻（记者冯丽君）《11月固收类理财收益大幅下滑…理财月报》，2026-12-05，转述普益标准数据：<a href="https://news.qq.com/rain/a/20261205A0732P00" target="_blank">https://news.qq.com/rain/a/20261205A0732P00</a>（媒体转述，需核实原文）。</li>
+    <li>同花顺财经《用益-银行理财动向》，2026-12-04，转述华宝证券研报与周报：<a href="https://m.10jqka.com.cn/20261204/c682536014.shtml" target="_blank">https://m.10jqka.com.cn/20261204/c682536014.shtml</a>（媒体转述，需核实原文）。</li>
+    <li>中新经纬《2.8万只理财产品，近一个月年化收益跌到负数》，2026-11-30，含 Wind 与国联民生破净率数据：<a href="https://news.qq.com/rain/a/20261130A0ERZ600" target="_blank">https://news.qq.com/rain/a/20261130A0ERZ600</a>（媒体转述，需核实原文）。</li>
+    <li>开源证券《理财观察之"负债端赎回压力"》，2026-12-01：<a href="https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202612011832241657" target="_blank">https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202612011832241657</a>（研报，需核实原文）。</li>
+    <li>南财理财通 2026 年 8 月银行理财运作报告（破净率 0.45% 等）：<a href="https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20260917190056b62e126d" target="_blank">原文链接</a>（媒体转述，需核实原文）。</li>
+    <li>新浪财经《银行理财周报：现管类理财…》，2026-12 初，转述破净率 17.12% 与现管类净增份额：<a href="https://vip.stock.finance.sina.com.cn/q/go.php/vReport_Show/kind/lastest/rptid/849634093484/index.phtml" target="_blank">原文链接</a>（研报转述，需核实原文）。</li>
+    <li>三个皮匠报告《2026 银行理财全景观察报告》（理财登记托管中心上半年数据转述）：<a href="https://www.sgpjbg.com.cn/searchtag/27435319.html" target="_blank">https://www.sgpjbg.com.cn/searchtag/27435319.html</a>（二手汇编，需核实原文）。</li>
+  </ol>
+</div>
+
+<div class="disc">**免责声明**：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</div>
+</div>
+
+<script>
+var c1 = echarts.init(document.getElementById('chart1'));
+c1.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}<br/>{a}: {c}%' },
+  legend: { data: ['普益标准 YTD 年化', '华宝证券 年内'], top: 6 },
+  grid: { left: 55, right: 20, top: 48, bottom: 45 },
+  xAxis: { type: 'category', data: ['现金管理类', '固收类', '混合类', '权益类'] },
+  yAxis: { type: 'value', name: '收益率(%)', axisLabel: { formatter: '{value}%' } },
+  series: [
+    { name: '普益标准 YTD 年化', type: 'bar', barWidth: 26,
+      data: [
+        { value: 1.1971, itemStyle: { color: '#c0392b' } },
+        { value: 1.2241, itemStyle: { color: '#c0392b' } },
+        { value: -0.8714, itemStyle: { color: '#16845a' } },
+        { value: -17.4388, itemStyle: { color: '#16845a' } }
+      ],
+      label: { show: true, position: 'top', formatter: '{c}%' }
+    },
+    { name: '华宝证券 年内', type: 'bar', barWidth: 26,
+      data: [
+        { value: null, itemStyle: { color: '#d6a3a0' } },
+        { value: 1.1, itemStyle: { color: '#d6a3a0' } },
+        { value: -9.1, itemStyle: { color: '#8fc4ae' } },
+        { value: -13.9, itemStyle: { color: '#8fc4ae' } }
+      ],
+      label: { show: true, position: 'top', formatter: '{c}%' }
+    }
+  ]
+});
+
+var c2 = echarts.init(document.getElementById('chart2'));
+c2.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}<br/>{a}: {c}%' },
+  legend: { data: ['Choice 样本(12/07)', '南财(8/31)', '国联民生(11/27)', '开源(11/29)'], top: 6 },
+  grid: { left: 55, right: 20, top: 48, bottom: 45 },
+  xAxis: { type: 'category', data: ['固收类', '混合类', '权益类'] },
+  yAxis: { type: 'value', name: '破净率(%)', axisLabel: { formatter: '{value}%' } },
+  series: [
+    { name: 'Choice 样本(12/07)', type: 'bar', data: [8.56, 4.62, 6.45], itemStyle: { color: '#2b5fa8' }, label: { show: true, position: 'top', formatter: '{c}%' } },
+    { name: '南财(8/31)', type: 'bar', data: [0.31, 2.94, 6.49], itemStyle: { color: '#7fa8d9' }, label: { show: true, position: 'top', formatter: '{c}%' } },
+    { name: '国联民生(11/27)', type: 'bar', data: [14.16, 17.86, null], itemStyle: { color: '#b8860b' }, label: { show: true, position: 'top', formatter: '{c}%' } },
+    { name: '开源(11/29)', type: 'bar', data: [11.705, null, null], itemStyle: { color: '#c0392b' }, label: { show: true, position: 'top', formatter: '{c}%' } }
+  ]
+});
+
+var c3 = echarts.init(document.getElementById('chart3'));
+c3.setOption({
+  tooltip: { trigger: 'axis', formatter: '{b}<br/>{a}: {c}%' },
+  legend: { data: ['华宝证券周度', '国联民生'], top: 6 },
+  grid: { left: 55, right: 20, top: 48, bottom: 45 },
+  xAxis: { type: 'category', data: ['10/27', '11/08', '11/15', '11/22', '11/27', '11/29'] },
+  yAxis: { type: 'value', name: '破净率(%)', axisLabel: { formatter: '{value}%' } },
+  series: [
+    { name: '华宝证券周度', type: 'line', smooth: true, symbolSize: 8,
+      data: [null, 5.79, 6.62, 14.08, null, 17.12], itemStyle: { color: '#c0392b' }, lineStyle: { width: 3 }, label: { show: true, formatter: '{c}%' } },
+    { name: '国联民生', type: 'line', smooth: true, symbolSize: 8,
+      data: [2.41, null, null, null, 14.27, null], itemStyle: { color: '#2b5fa8' }, lineStyle: { width: 3 }, label: { show: true, formatter: '{c}%' } }
+  ]
+});
+</script>
+</body>
+</html>
