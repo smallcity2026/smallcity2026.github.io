@@ -203,15 +203,8 @@
 
 <script>
 var articles = [
-  { cat: 'finance', title: 'R2 理财产品的收益与回撤：一份数据驱动的观察', desc: '从净值增长率到破净率，梳理中低风险理财在多变市场中的表现与口径差异。', date: '2026-12-07' },
-  { cat: 'finance', title: '四类理财产品横向对比：收益与破净的两个维度', desc: '固收、现金管理、混合、权益——不同投资性质产品的风险收益特征与统计口径说明。', date: '2026-12-06' },
-  { cat: 'finance', title: '跨市场行情跟踪：A 股、港股与美股的日常记录', desc: '三个市场的联动与分化，附每日要点整理与信息来源核对方法。', date: '2026-12-05' },
-  { cat: 'law', title: '民法典合同编：日常交易中的关键条款', desc: '从订立到履行，梳理高频法律风险点与需要注意的约定细节。', date: '2026-12-04' },
-  { cat: 'law', title: '理财纠纷如何维权：证据、渠道与时效', desc: '投资者权益保护的实务路径梳理，以及常见误区的提醒。', date: '2026-12-03' },
-  { cat: 'law', title: '个人信息保护法：合规的常见误区', desc: '从告知同意到最小必要原则，记录规则落地时的几个易错环节。', date: '2026-12-02' },
-  { cat: 'other', title: '效率工具箱：我的日常工作流', desc: '记录那些真正提升效率的小工具，以及它们各自解决的问题。', date: '2026-12-01' },
-  { cat: 'other', title: '读书笔记：慢思考的价值', desc: '关于决策、认知偏差与耐心的一点思考。', date: '2026-11-30' },
-  { cat: 'other', title: '周末随笔：城市漫游与观察', desc: '在路上遇到的一些人和事，以及一些没有答案的问题。', date: '2026-11-28' }
+  { cat: 'finance', title: '四类理财今年以来收益与破净率报告', desc: '固收、现金管理、混合、权益四类产品的收益率与破净率统计，含数据口径说明、多机构对照与来源清单。', date: '2026-12-07', href: 'posts/four-category-wealth-report.html' },
+  { cat: 'finance', title: 'R2 理财收益统计报告', desc: 'R2 风险级别理财产品 2026 年以来、近三个月、近半年、近一个月的收益状况，含口径说明与产品级核验样本。', date: '2026-12-07', href: 'posts/r2-wealth-report.html' }
 ];
 
 var labels = { finance: '财经', law: '法律', other: '其他' };
@@ -219,11 +212,15 @@ var labels = { finance: '财经', law: '法律', other: '其他' };
 function renderArticles(cat) {
   var box = document.getElementById('posts');
   var list = cat === 'all' ? articles : articles.filter(function (a) { return a.cat === cat; });
-  box.innerHTML = list.map(function (a) {
-    return '<a class="post ' + a.cat + '" href="#">' +
-      '<div class="top"><span class="badge ' + a.cat + '">' + labels[a.cat] + '</span><span>' + a.date + '</span></div>' +
-      '<h3>' + a.title + '</h3><p>' + a.desc + '</p></a>';
-  }).join('');
+  box.innerHTML = list.length
+    ? list.map(function (a) {
+        var href = a.href || '#';
+        var target = a.href ? ' target="_blank" rel="noopener"' : '';
+        return '<a class="post ' + a.cat + '" href="' + href + '"' + target + '>' +
+          '<div class="top"><span class="badge ' + a.cat + '">' + labels[a.cat] + '</span><span>' + a.date + '</span></div>' +
+          '<h3>' + a.title + '</h3><p>' + a.desc + '</p></a>';
+      }).join('')
+    : '<div style="padding:36px 10px;text-align:center;color:#8a93a3;font-size:14px;">该分类暂无文章，敬请期待。</div>';
   var btns = document.querySelectorAll('.filter-btn');
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle('active', btns[i].getAttribute('data-cat') === cat);
