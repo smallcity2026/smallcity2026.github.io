@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年A股涨跌全景统计（主板/创业板/科创板） - 观澜</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1a1d24; --sub:#5b6472; --line:#e3e6ec;
+    --up:#d32f2f; --down:#2e7d32; --flat:#8a94a3; --accent:#1f4e79; --soft:#eef2f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:28px 16px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{margin-bottom:22px}
+  h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .meta{color:var(--sub);font-size:13px;margin-top:8px}
+  .meta b{color:var(--accent)}
+  .tldr{background:linear-gradient(135deg,#1f4e79,#2c6ba0);color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:18px;box-shadow:0 6px 20px rgba(31,78,121,.18)}
+  .tldr h2{font-size:16px;margin-bottom:12px;opacity:.92}
+  .tldr p{font-size:15px;line-height:1.85}
+  .tldr .hl{background:rgba(255,255,255,.16);padding:1px 7px;border-radius:5px;font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-align:center}
+  .card .lab{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .card .val{font-size:26px;font-weight:700}
+  .card .sub{font-size:11px;color:var(--sub);margin-top:4px}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)} .accent{color:var(--accent)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+  section h3{font-size:17px;margin-bottom:4px;padding-left:11px;border-left:4px solid var(--accent)}
+  .desc{font-size:12px;color:var(--sub);margin:8px 0 14px}
+  .chart{width:100%;height:360px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:var(--soft);color:var(--sub);font-weight:600;white-space:nowrap}
+  tbody tr:hover{background:#fafbfd}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .switch{display:inline-flex;gap:4px;margin-bottom:10px}
+  .switch button{font-size:12px;padding:5px 12px;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:6px;cursor:pointer}
+  .switch button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .hide{display:none}
+  .note{font-size:12px;color:var(--sub);line-height:1.9}
+  .note li{margin:5px 0 5px 18px}
+  .warn{background:#fff8e1;border-left:4px solid #f9a825;padding:12px 16px;border-radius:6px;font-size:13px;color:#6d4c00;margin-top:12px}
+  .insight li{margin:9px 0 9px 20px;font-size:14px}
+  .insight b{color:var(--accent)}
+  footer{font-size:11px;color:var(--sub);text-align:center;padding:18px 8px;line-height:1.9}
+  @media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div style="background:#16243d;padding:10px 20px;"><a href="../index.html" style="color:#fff;text-decoration:none;font-size:14px;">← 返回博客首页</a></div>
+<div class="wrap">
+  <header>
+    <h1>2026年A股涨跌全景统计</h1>
+    <div class="meta">范围：<b>沪深主板 · 创业板 · 科创板</b>　|　剔除：北交所（京A）、ST股、退市股　|　统计区间：<b>2026.01.05 — 2026.12.08</b>　|　数据时点：2026-12-08 11:03（盘中）</div>
+  </header>
+
+  <div class="tldr">
+    <h2>核心结论 · 先看这里</h2>
+    <p>2026年初至今，A股（三大板块）呈现<span class="hl">普遍性下跌</span>格局：<b>5028</b>只样本股中，上涨仅 <b>1010</b> 只（<b>20.09%</b>），下跌 <b>4016</b> 只（<b>79.87%</b>），个股涨跌幅中位数为 <b>-23.28%</b>。跌超30%的个股多达 <b>1789</b> 只（占35.6%），说明这不是浅幅回调，而是深度普跌。<br>
+    对应指数同步走弱：<b>创业板指 -27.40%</b>、<b>深证成指 -20.76%</b>、<b>上证指数 -8.87%</b>，仅<b>科创50 +0.07%</b>勉强收平。最值得警惕的是<span class="hl">指数与广度的背离</span>——科创50年内持平，但科创板个股中位数为-20.91%、仅27.96%上涨，指数靠少数权重股与新股撑住，多数个股并未分享涨幅。四大指数均从年内高点大幅回撤（创业板指-46.91%、科创50-40.36%），"先涨后跌"的过山车行情特征鲜明。</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="lab">样本总数</div><div class="val accent">5028</div><div class="sub">主板3050 / 创业板1370 / 科创板608</div></div>
+    <div class="card"><div class="lab">上涨家数</div><div class="val up">1010</div><div class="sub">占比 20.09%</div></div>
+    <div class="card"><div class="lab">下跌家数</div><div class="val down">4016</div><div class="sub">占比 79.87%</div></div>
+    <div class="card"><div class="lab">涨跌中位数</div><div class="val down">-23.28%</div><div class="sub">均值 -14.42%</div></div>
+  </div>
+
+  <section>
+    <h3>一、三大板块涨跌家数对比</h3>
+    <div class="desc">红涨绿跌。科创板上涨占比明显领先，主板与创业板下跌比例均超八成。</div>
+    <div id="chart1" class="chart"></div>
+    <div class="switch">
+      <button id="b1c" class="on" onclick="toggle('chart1','t1','c')">图</button>
+      <button id="b1t" onclick="toggle('chart1','t1','t')">表</button>
+    </div>
+    <div id="t1" class="hide">
+      <table>
+        <thead><tr><th>板块</th><th>样本数</th><th>上涨</th><th>下跌</th><th>平盘</th><th>上涨占比</th></tr></thead>
+        <tbody>
+          <tr><td>主板</td><td>3050</td><td class="up">574</td><td class="down">2475</td><td class="flat">1</td><td>18.82%</td></tr>
+          <tr><td>创业板</td><td>1370</td><td class="up">266</td><td class="down">1103</td><td class="flat">1</td><td>19.42%</td></tr>
+          <tr><td>科创板</td><td>608</td><td class="up">170</td><td class="down">438</td><td class="flat">0</td><td>27.96%</td></tr>
+          <tr><td><b>合计</b></td><td><b>5028</b></td><td class="up"><b>1010</b></td><td class="down"><b>4016</b></td><td class="flat"><b>2</b></td><td><b>20.09%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>二、全市场涨跌幅分布（个股数）</h3>
+    <div class="desc">分布重心显著左移：跌超30%区间独占1789只，是最大的单一区间。</div>
+    <div id="chart2" class="chart"></div>
+    <div class="switch">
+      <button id="b2c" class="on" onclick="toggle('chart2','t2','c')">图</button>
+      <button id="b2t" onclick="toggle('chart2','t2','t')">表</button>
+    </div>
+    <div id="t2" class="hide">
+      <table>
+        <thead><tr><th>区间</th><th>主板</th><th>创业板</th><th>科创板</th><th>合计</th></tr></thead>
+        <tbody>
+          <tr><td>跌超30%</td><td>987</td><td>581</td><td>221</td><td><b>1789</b></td></tr>
+          <tr><td>跌20%~30%</td><td>699</td><td>264</td><td>91</td><td>1054</td></tr>
+          <tr><td>跌10%~20%</td><td>469</td><td>161</td><td>65</td><td>695</td></tr>
+          <tr><td>跌5%~10%</td><td>172</td><td>52</td><td>31</td><td>255</td></tr>
+          <tr><td>跌0%~5%</td><td>148</td><td>45</td><td>30</td><td>223</td></tr>
+          <tr><td>平盘</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+          <tr><td>涨0%~5%</td><td>101</td><td>34</td><td>18</td><td>153</td></tr>
+          <tr><td>涨5%~10%</td><td>95</td><td>34</td><td>16</td><td>145</td></tr>
+          <tr><td>涨10%~20%</td><td>133</td><td>59</td><td>25</td><td>217</td></tr>
+          <tr><td>涨20%~50%</td><td>162</td><td>69</td><td>49</td><td>280</td></tr>
+          <tr><td>涨50%~100%</td><td>54</td><td>38</td><td>32</td><td>124</td></tr>
+          <tr><td>涨超100%</td><td>29</td><td>32</td><td>30</td><td>91</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>三、极端涨跌区间：板块结构差异</h3>
+    <div class="desc">在深跌区间（左），主板绝对数量最多；在高涨区间（右），科创板占比相对突出，反映其结构性行情特征。</div>
+    <div id="chart3" class="chart"></div>
+  </section>
+
+  <section>
+    <h3>四、板块统计明细</h3>
+    <div class="desc">均值与中位数差距越大，说明板块内部分化越剧烈。科创板均值(-1.83%)与中位数(-20.91%)差值高达19个百分点，分化最极端。</div>
+    <table>
+      <thead><tr><th>板块</th><th>样本</th><th>上涨占比</th><th>下跌占比</th><th>均值</th><th>中位数</th><th>最高</th><th>最低</th></tr></thead>
+      <tbody>
+        <tr><td>主板</td><td>3050</td><td class="up">18.82%</td><td class="down">81.15%</td><td class="down">-16.28%</td><td class="down">-22.36%</td><td class="up">+270.10%</td><td class="down">-79.05%</td></tr>
+        <tr><td>创业板</td><td>1370</td><td class="up">19.42%</td><td class="down">80.51%</td><td class="down">-15.88%</td><td class="down">-26.12%</td><td class="up">+539.89%</td><td class="down">-73.00%</td></tr>
+        <tr><td>科创板</td><td>608</td><td class="up">27.96%</td><td class="down">72.04%</td><td class="down">-1.83%</td><td class="down">-20.91%</td><td class="up">+1217.64%</td><td class="down">-65.56%</td></tr>
+        <tr><td><b>合计</b></td><td><b>5028</b></td><td class="up"><b>20.09%</b></td><td class="down"><b>79.87%</b></td><td class="down"><b>-14.42%</b></td><td class="down"><b>-23.28%</b></td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h3>五、对应板块指数统计分析</h3>
+    <div class="desc">数据来源：westock-data 行情（腾讯自选股结构化行情），经 domain_search 检索获取，时点 2026-12-08 盘中；科创50月度数据经中证指数公司《指数与指数化投资月报（2026年4月）》交叉验证（4月+25.05%一致）。属第三方数据源，需核实原文。</div>
+
+    <table>
+      <thead><tr><th>指数</th><th>代码</th><th>2025末收盘</th><th>当前点位</th><th>YTD涨跌幅</th><th>年内最高</th><th>距高点回撤</th><th>PE(TTM)</th></tr></thead>
+      <tbody>
+        <tr><td>上证指数</td><td>000001.SH</td><td>3968.84</td><td>3616.74</td><td class="down">-8.87%</td><td>4258.86</td><td class="down">-15.08%</td><td>16.52</td></tr>
+        <tr><td>深证成指</td><td>399001.SZ</td><td>13525.02</td><td>10717.85</td><td class="down">-20.76%</td><td>16374.02</td><td class="down">-34.54%</td><td>33.30</td></tr>
+        <tr><td>创业板指</td><td>399006.SZ</td><td>3203.17</td><td>2325.66</td><td class="down">-27.40%</td><td>4380.41</td><td class="down">-46.91%</td><td>41.83</td></tr>
+        <tr><td>科创50</td><td>000688.SH</td><td>1344.20</td><td>1345.12</td><td class="up">+0.07%</td><td>2255.25</td><td class="down">-40.36%</td><td>100.78</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13px;margin-top:14px;margin-bottom:6px"><b>指数净值走势</b>（以2025年末为基准100，红涨绿跌）</p>
+    <div id="chart4" class="chart" style="height:340px"></div>
+    <div class="switch">
+      <button id="b4c" class="on" onclick="toggle('chart4','t4','c')">图</button>
+      <button id="b4t" onclick="toggle('chart4','t4','t')">表</button>
+    </div>
+    <div id="t4" class="hide">
+      <table>
+        <thead><tr><th>时点</th><th>上证指数</th><th>深证成指</th><th>创业板指</th><th>科创50</th></tr></thead>
+        <tbody>
+          <tr><td>2025/12 基准</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+          <tr><td>2026/01</td><td class="up">103.8</td><td class="up">105.0</td><td class="up">104.5</td><td class="up">112.3</td></tr>
+          <tr><td>2026/02</td><td class="up">104.9</td><td class="up">107.2</td><td class="up">103.3</td><td class="up">110.7</td></tr>
+          <tr><td>2026/03</td><td class="down">98.1</td><td class="down">99.7</td><td class="down">99.4</td><td class="down">93.5</td></tr>
+          <tr><td>2026/04</td><td class="up">103.6</td><td class="up">111.7</td><td class="up">114.8</td><td class="up">116.9</td></tr>
+          <tr><td>2026/05</td><td class="up">102.5</td><td class="up">115.2</td><td class="up">126.1</td><td class="up">130.3</td></tr>
+          <tr><td>2026/06 年内高点</td><td class="up">103.2</td><td class="up">119.8</td><td class="up">135.6</td><td class="up">164.3</td></tr>
+          <tr><td>2026/07</td><td class="down">96.6</td><td class="up">100.4</td><td class="up">104.4</td><td class="up">121.7</td></tr>
+          <tr><td>2026/08</td><td class="up">100.4</td><td class="up">103.6</td><td class="up">107.4</td><td class="up">125.3</td></tr>
+          <tr><td>2026/09</td><td class="down">96.8</td><td class="down">95.3</td><td class="down">97.9</td><td class="up">113.8</td></tr>
+          <tr><td>2026/10</td><td class="down">90.7</td><td class="down">80.1</td><td class="down">75.4</td><td class="down">86.4</td></tr>
+          <tr><td>2026/11</td><td class="down">92.6</td><td class="down">82.5</td><td class="down">79.4</td><td class="up">105.8</td></tr>
+          <tr><td>2026/12/08</td><td class="down">91.1</td><td class="down">79.2</td><td class="down">72.6</td><td class="up">100.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">⚠️ <b>指数与个股的背离：</b>科创50指数年内 +0.07%（净值100.1）看似唯一收平，但科创板个股中位数 -20.91%、上涨占比仅27.96%。指数由50只权重股构成，且上半年科技新股与龙头暴涨（科创50净值一度冲至164.3，即+64%），其涨幅掩盖了大多数个股的下跌。上证指数 -8.87% 的跌幅也显著小于主板个股中位数 -22.36%，同样是权重股护盘的体现。看指数"没怎么跌"不等于个股健康。</div>
+  </section>
+
+  <section>
+    <h3>六、涨跌幅排行榜 TOP15</h3>
+    <div class="twocol">
+      <div>
+        <div class="desc" style="color:var(--up);font-weight:600">▲ 涨幅榜</div>
+        <table>
+          <thead><tr><th>代码</th><th>名称</th><th>板块</th><th>涨幅</th></tr></thead>
+          <tbody>
+            <tr><td>688808</td><td>联讯仪器</td><td>科创板</td><td class="up">+1217.64%</td></tr>
+            <tr><td>688820</td><td>盛合晶微</td><td>科创板</td><td class="up">+676.22%</td></tr>
+            <tr><td>301666</td><td>大普微-UW</td><td>创业板</td><td class="up">+539.89%</td></tr>
+            <tr><td>301661</td><td>N猎奇</td><td>创业板</td><td class="up">+398.31%</td></tr>
+            <tr><td>688836</td><td>宇树科技-W</td><td>科创板</td><td class="up">+384.06%</td></tr>
+            <tr><td>301583</td><td>托伦斯</td><td>创业板</td><td class="up">+371.95%</td></tr>
+            <tr><td>688835</td><td>高凯技术</td><td>科创板</td><td class="up">+357.92%</td></tr>
+            <tr><td>688825</td><td>长鑫科技</td><td>科创板</td><td class="up">+352.08%</td></tr>
+            <tr><td>688485</td><td>九州一轨</td><td>科创板</td><td class="up">+329.88%</td></tr>
+            <tr><td>301717</td><td>超纯应材</td><td>创业板</td><td class="up">+317.85%</td></tr>
+            <tr><td>301716</td><td>鸿富诚</td><td>创业板</td><td class="up">+315.17%</td></tr>
+            <tr><td>688635</td><td>长进光子</td><td>科创板</td><td class="up">+308.74%</td></tr>
+            <tr><td>688797</td><td>臻宝科技</td><td>科创板</td><td class="up">+298.79%</td></tr>
+            <tr><td>688818</td><td>电科蓝天</td><td>科创板</td><td class="up">+295.06%</td></tr>
+            <tr><td>300209</td><td>行云科技</td><td>创业板</td><td class="up">+284.04%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="desc" style="color:var(--down);font-weight:600">▼ 跌幅榜</div>
+        <table>
+          <thead><tr><th>代码</th><th>名称</th><th>板块</th><th>跌幅</th></tr></thead>
+          <tbody>
+            <tr><td>603516</td><td>淳中科技</td><td>主板</td><td class="down">-79.05%</td></tr>
+            <tr><td>002163</td><td>海南发展</td><td>主板</td><td class="down">-74.96%</td></tr>
+            <tr><td>605255</td><td>天普股份</td><td>主板</td><td class="down">-73.02%</td></tr>
+            <tr><td>300779</td><td>惠城环保</td><td>创业板</td><td class="down">-73.00%</td></tr>
+            <tr><td>300255</td><td>常山药业</td><td>创业板</td><td class="down">-72.79%</td></tr>
+            <tr><td>605598</td><td>上海港湾</td><td>主板</td><td class="down">-71.49%</td></tr>
+            <tr><td>603778</td><td>国晟科技</td><td>主板</td><td class="down">-71.42%</td></tr>
+            <tr><td>300492</td><td>华图科技</td><td>创业板</td><td class="down">-71.27%</td></tr>
+            <tr><td>603668</td><td>天马科技</td><td>主板</td><td class="down">-70.95%</td></tr>
+            <tr><td>600343</td><td>航天动力</td><td>主板</td><td class="down">-69.80%</td></tr>
+            <tr><td>300756</td><td>金马游乐</td><td>创业板</td><td class="down">-69.77%</td></tr>
+            <tr><td>603360</td><td>百傲化学</td><td>主板</td><td class="down">-67.97%</td></tr>
+            <tr><td>603358</td><td>华达科技</td><td>主板</td><td class="down">-67.82%</td></tr>
+            <tr><td>000547</td><td>航天发展</td><td>主板</td><td class="down">-67.59%</td></tr>
+            <tr><td>603216</td><td>梦天家居</td><td>主板</td><td class="down">-67.58%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="warn">⚠️ <b>口径提醒：</b>涨幅榜前列多为2026年内新上市个股（如"N猎奇"、"联讯仪器"、"宇树科技-W"等，代码段6888xx/3016xx）。其"区间涨跌幅"实为<b>上市以来累计涨幅</b>，与存量股"年初至今"口径不完全可比，不能据此推断全市场存在普遍赚钱效应。</div>
+  </section>
+
+  <section>
+    <h3>七、结构诊断与观察</h3>
+    <ul class="insight">
+      <li><b>指数与广度双重走弱：</b>79.87%个股下跌、中位数-23.28%，创业板指-27.40%、深证成指-20.76%同步大跌。指数下跌与个股普跌方向一致，但幅度不对等——上证指数仅-8.87%远小于个股中位数-22.36%，说明权重股护盘掩盖了个股真实伤害，属"指数虚强、广度实弱"。</li>
+      <li><b>"先涨后跌"的过山车：</b>四大指数上半年单边上行，6月末科创50净值冲至164.3（+64%）、创业板指135.6（+36%），随后7月、10月两轮急跌，科创50从高点回撤40.36%、创业板指回撤46.91%。全年收益基本回吐，是典型的高波动成长行情退潮。</li>
+      <li><b>科创板"抗跌"需打折：</b>科创50指数+0.07%是唯一收平，但科创板个股上涨占比27.96%、中位数-20.91%。指数靠少数暴涨新股与权重股（涨幅榜TOP15中10只为科创板新股）撑住，普通科创板个股体验与主板无异——这是"指数陷阱"与"均值陷阱"的双重体现。</li>
+      <li><b>深度调整已现：</b>全市场跌超30%个股1789只、跌20%~30%的1054只，合计逾2800只跌幅超20%。如此深度的下跌区间分布，说明年内经历了系统性调整，而非健康轮动。</li>
+      <li><b>反面视角：</b>尽管普跌，仍有1010只个股上涨、215只涨超50%、91只翻倍，主要集中在科技新股方向。但科创50在11月反弹（净值105.8）后12月再度回落至100.1，显示反弹缺乏持续性，赚钱效应未扩散到存量股。</li>
+      <li><b>后续观察：</b>指数能否守住当前点位、下跌广度是否继续扩大、科创板新股赚钱效应能否扩散到存量股，是判断市场由"转弱"转向"修复"的关键信号。需警惕"指数没怎么跌"的错觉——当前是少数权重撑住的脆弱结构。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>数据来源与口径说明</h3>
+    <ul class="note">
+      <li><b>个股数据来源：</b>东方财富妙想金融数据（mx-ds-mcp 选股接口），一手行情数据库；数据时点 2026-12-08 11:03（盘中，非收盘价）。</li>
+      <li><b>指数数据来源：</b>westock-data 行情（腾讯自选股结构化行情），经 domain_search 检索获取，时点 2026-12-08 盘中；属第三方数据源，需核实原文。其中科创50月度数据已用中证指数公司《指数与指数化投资月报（2026年4月）》交叉验证（4月+25.05%一致，官方一手来源）。</li>
+      <li><b>统计区间：</b>2026.01.05 至 2026.12.08 的区间涨跌幅，即2026年初至今（YTD）表现。</li>
+      <li><b>样本口径：</b>共5028只，其中主板3050只（沪市1631+深市1419）、创业板1370只、科创板608只；已剔除北交所（京A）、ST/*ST股、退市整理期个股，且无跨板块重复。</li>
+      <li><b>指标说明：</b>"区间涨跌幅"为该区间首个交易日至最新价的涨跌幅；"均值/中位数"为样本个股区间涨跌幅的算术平均与中位数；分化程度以均值与中位数差值衡量。</li>
+      <li><b>指数口径：</b>YTD涨跌幅基准为2025年最后一个交易日收盘（2025-12-31）；"距高点回撤"为当前点位相对年内最高点（盘中）的跌幅；净值为各时点收盘相对2025年末基准的比值×100。PE(TTM)为指数 2026-12-08 静态估值。</li>
+    </ul>
+  </section>
+
+  <footer>
+    本报告基于公开行情数据整理，仅作统计分析用途，不构成任何投资建议。市场有风险，投资需谨慎。<br>
+    生成时间：2026-12-08　|　数据：东方财富妙想金融数据
+  </footer>
+</div>
+<div style="text-align:center;margin:0 0 20px;"><a href="../index.html" style="color:#1f4e79;font-size:13px;text-decoration:none;">← 返回博客首页</a></div>
+
+<script>
+// 图表1：三板块涨跌家数（堆叠）
+var c1 = echarts.init(document.getElementById('chart1'));
+c1.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['上涨', '下跌', '平盘'], top: 0 },
+  grid: { left: 60, right: 20, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: ['主板', '创业板', '科创板'] },
+  yAxis: { type: 'value', name: '家数' },
+  series: [
+    { name: '上涨', type: 'bar', stack: 'a', data: [574, 266, 170], itemStyle: { color: '#d32f2f' }, label: { show: true, position: 'inside', color: '#fff' } },
+    { name: '下跌', type: 'bar', stack: 'a', data: [2475, 1103, 438], itemStyle: { color: '#2e7d32' }, label: { show: true, position: 'inside', color: '#fff' } },
+    { name: '平盘', type: 'bar', stack: 'a', data: [1, 1, 0], itemStyle: { color: '#8a94a3' } }
+  ]
+});
+
+// 图表2：全市场涨跌分布
+var c2 = echarts.init(document.getElementById('chart2'));
+var bucketLabels = ['跌超30%','跌20~30%','跌10~20%','跌5~10%','跌0~5%','平盘','涨0~5%','涨5~10%','涨10~20%','涨20~50%','涨50~100%','涨超100%'];
+var bucketValues = [1789,1054,695,255,223,2,153,145,217,280,124,91];
+var bucketColors = ['#1b5e20','#2e7d32','#388e3c','#4caf50','#81c784','#9e9e9e','#e57373','#ef5350','#e53935','#d32f2f','#c62828','#b71c1c'];
+var bucketData = bucketValues.map(function(v, i){ return { value: v, itemStyle: { color: bucketColors[i] } }; });
+c2.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 55, right: 20, top: 20, bottom: 70 },
+  xAxis: { type: 'category', data: bucketLabels, axisLabel: { rotate: 40, fontSize: 11 } },
+  yAxis: { type: 'value', name: '家数' },
+  series: [ { name: '个股数', type: 'bar', data: bucketData, label: { show: true, position: 'top', fontSize: 10 } } ]
+});
+
+// 图表3：极端区间板块对比（分组）
+var c3 = echarts.init(document.getElementById('chart3'));
+c3.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['主板', '创业板', '科创板'], top: 0 },
+  grid: { left: 55, right: 20, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: ['跌超30%', '跌20~30%', '跌10~20%', '涨10~20%', '涨20~50%', '涨超100%'] },
+  yAxis: { type: 'value', name: '家数' },
+  series: [
+    { name: '主板', type: 'bar', data: [987, 699, 469, 133, 162, 29], itemStyle: { color: '#1f4e79' } },
+    { name: '创业板', type: 'bar', data: [581, 264, 161, 59, 69, 32], itemStyle: { color: '#5a9bd4' } },
+    { name: '科创板', type: 'bar', data: [221, 91, 65, 25, 49, 30], itemStyle: { color: '#f0a202' } }
+  ]
+});
+
+// 图表4：四大指数净值走势（基准=100）
+var c4 = echarts.init(document.getElementById('chart4'));
+var idxMonths = ['2025/12','2026/01','02','03','04','05','06','07','08','09','10','11','12/08'];
+c4.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['上证指数', '深证成指', '创业板指', '科创50'], top: 0 },
+  grid: { left: 50, right: 20, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: idxMonths },
+  yAxis: { type: 'value', name: '净值(基准=100)', scale: false },
+  series: [
+    { name: '上证指数', type: 'line', smooth: true, symbol: 'circle', symbolSize: 5, data: [100.0,103.8,104.9,98.1,103.6,102.5,103.2,96.6,100.4,96.8,90.7,92.6,91.1], itemStyle: { color: '#1f4e79' }, lineStyle: { width: 2 }, markLine: { silent: true, symbol: 'none', label: { formatter: '基准100', fontSize: 10 }, data: [{ yAxis: 100, lineStyle: { color: '#aaa', type: 'dashed', width: 1 } }] } },
+    { name: '深证成指', type: 'line', smooth: true, symbol: 'circle', symbolSize: 5, data: [100.0,105.0,107.2,99.7,111.7,115.2,119.8,100.4,103.6,95.3,80.1,82.5,79.2], itemStyle: { color: '#5a9bd4' }, lineStyle: { width: 2 } },
+    { name: '创业板指', type: 'line', smooth: true, symbol: 'circle', symbolSize: 5, data: [100.0,104.5,103.3,99.4,114.8,126.1,135.6,104.4,107.4,97.9,75.4,79.4,72.6], itemStyle: { color: '#2e7d32' }, lineStyle: { width: 2 } },
+    { name: '科创50', type: 'line', smooth: true, symbol: 'circle', symbolSize: 5, data: [100.0,112.3,110.7,93.5,116.9,130.3,164.3,121.7,125.3,113.8,86.4,105.8,100.1], itemStyle: { color: '#f0a202' }, lineStyle: { width: 2.5 } }
+  ]
+});
+
+// 图/表切换
+function toggle(chartId, tableId, mode){
+  var chart = document.getElementById(chartId);
+  var table = document.getElementById(tableId);
+  var btnC = document.getElementById('b' + chartId.slice(-1) + 'c');
+  var btnT = document.getElementById('b' + chartId.slice(-1) + 't');
+  if(mode === 'c'){
+    chart.classList.remove('hide'); table.classList.add('hide');
+    btnC.classList.add('on'); btnT.classList.remove('on');
+  } else {
+    chart.classList.add('hide'); table.classList.remove('hide');
+    btnC.classList.remove('on'); btnT.classList.add('on');
+  }
+}
+window.addEventListener('resize', function(){
+  c1.resize(); c2.resize(); c3.resize(); c4.resize();
+});
+</script>
+</body>
+</html>
